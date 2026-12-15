@@ -1,0 +1,18 @@
+<PackageManifest Version="2.0.0" xmlns="http://schemas.microsoft.com/developer/vsx-schema/2011">
+  <Metadata>
+    <Identity Id="SolutionAssistant.4124d353-85d4-4333-9151-c7beb9bc49dc" Version="1.5.0" Language="en-US" Publisher="Local Tools" />
+    <DisplayName>evd</DisplayName>
+    <Description xml:space="preserve">Run Codex CLI in a Visual Studio tool window with a separate local profile.</Description>
+  </Metadata>
+  <Installation>
+    <InstallationTarget Id="Microsoft.VisualStudio.Community" Version="[17.8,19.0)">
+      <ProductArchitecture>amd64</ProductArchitecture>
+    </InstallationTarget>
+  </Installation>
+  <Prerequisites>
+    <Prerequisite Id="Microsoft.VisualStudio.Component.CoreEditor" Version="[17.8,19.0)" DisplayName="Visual Studio core editor" />
+  </Prerequisites>
+  <Assets>
+    <Asset Type="Microsoft.VisualStudio.VsPackage" Path="evd.pkgdef" />
+  </Assets>
+</PackageManifest>

@@ -1,0 +1,42 @@
+<Project>
+  <Import Project="Sdk.props" Sdk="Microsoft.NET.Sdk" />
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <TerminalDir>$(MSBuildToolsPath)\..\..\..\Common7\IDE\CommonExtensions\Microsoft\Terminal</TerminalDir>
+    <UseWPF>true</UseWPF>
+    <LangVersion>latest</LangVersion>
+    <GeneratePkgDefFile>true</GeneratePkgDefFile>
+    <UseCodebase>true</UseCodebase>
+    <IncludeAssemblyInVSIXContainer>true</IncludeAssemblyInVSIXContainer>
+    <IncludeDebugSymbolsInVSIXContainer>false</IncludeDebugSymbolsInVSIXContainer>
+    <DeployExtension>false</DeployExtension>
+    <CopyBuildOutputToOutputDirectory>true</CopyBuildOutputToOutputDirectory>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Shell.15.0" Version="17.8.37221" ExcludeAssets="runtime" />
+    <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.8.2365" PrivateAssets="all" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="Microsoft.VisualStudio.Terminal">
+      <HintPath>$(TerminalDir)\Microsoft.VisualStudio.Terminal.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <VSCTCompile Include="Commands.vsct">
+      <ResourceName>Menus.ctmenu</ResourceName>
+    </VSCTCompile>
+    <EmbeddedResource Update="VSPackage.resx">
+      <MergeWithCTO>true</MergeWithCTO>
+      <ManifestResourceName>VSPackage</ManifestResourceName>
+    </EmbeddedResource>
+    <Content Include="runtime\**\*" IncludeInVSIX="true" />
+    <None Update="source.extension.vsixmanifest"><SubType>Designer</SubType></None>
+  </ItemGroup>
+  <Import Project="Sdk.targets" Sdk="Microsoft.NET.Sdk" />
+  <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="Exists('$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets')" />
+  <Target Name="NameCommandTable" AfterTargets="GenerateListOfCTO">
+    <ItemGroup>
+      <_GeneratedCTOFilesWithNoCulture Update="@(_GeneratedCTOFilesWithNoCulture)" ResourceName="Menus.ctmenu" LogicalName="Menus.ctmenu" />
+    </ItemGroup>
+  </Target>
+  <Target Name="MergeCommandTable" BeforeTargets="CoreCompile" DependsOnTargets="MergeCtoResource" />
+</Project>

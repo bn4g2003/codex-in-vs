@@ -1,0 +1,24 @@
+<CommandTable xmlns="http://schemas.microsoft.com/VisualStudio/2005-10-18/CommandTable">
+  <Extern href="stdidcmd.h" />
+  <Extern href="vsshlids.h" />
+  <Commands package="Package">
+    <Groups>
+      <Group guid="CommandSet" id="ToolsGroup" priority="0x6000">
+        <Parent guid="guidSHLMainMenu" id="IDM_VS_MENU_TOOLS" />
+      </Group>
+    </Groups>
+    <Buttons>
+      <Button guid="CommandSet" id="OpenTerminal" priority="0x0100" type="Button">
+        <Parent guid="CommandSet" id="ToolsGroup" />
+        <Strings><ButtonText>evd</ButtonText></Strings>
+      </Button>
+    </Buttons>
+  </Commands>
+  <Symbols>
+    <GuidSymbol name="Package" value="{f60c73d2-99fa-4714-a20f-e977508615a1}" />
+    <GuidSymbol name="CommandSet" value="{37f185a7-4ef9-475d-8c1e-e6f888ac236c}">
+      <IDSymbol name="ToolsGroup" value="0x1020" />
+      <IDSymbol name="OpenTerminal" value="0x0100" />
+    </GuidSymbol>
+  </Symbols>
+</CommandTable>
